@@ -23,6 +23,7 @@ runs a small Node build script to generate the gallery image manifest.
 ├── gallery-images.js       # Generated gallery image manifest
 ├── scripts/                # Small build helpers
 ├── thank-you/index.html    # Form submission confirmation page (/thank-you)
+├── corporate-events/       # SEO landing page for residential developers
 ├── assets/                 # Logo, balloon/circle SVGs, and gallery pictures
 ├── CHANGELOG.md            # What changed and why — read this first
 └── docs/superpowers/specs/ # Design specs
@@ -43,8 +44,27 @@ python3 -m http.server 4321
 # then open http://localhost:4321
 ```
 
+To test from another device on the same Wi-Fi/network, bind the server to all
+network interfaces:
+
+```bash
+python3 -m http.server 4321 --bind 0.0.0.0
+# on the host computer, find its LAN address (macOS Wi-Fi):
+ipconfig getifaddr en0
+# then open http://<that-ip>:4321 on the other device
+```
+
+For example, if the host address is `192.168.1.42`, open
+`http://192.168.1.42:4321`. The host firewall may need to allow incoming
+connections for Python on port `4321`.
+
 > **Note:** the contact form posts to Netlify, so form submission and the
 > redirect to `/thank-you` only work on a Netlify deploy, not locally.
+
+> **Phone chooser:** the Corporate Events call picker reveals a selected
+> location's number through a Netlify Function. A static Python preview shows
+> the chooser, but use Netlify Dev or a Netlify deploy to test the number
+> reveal itself.
 
 ## Changing Instagram posts
 
