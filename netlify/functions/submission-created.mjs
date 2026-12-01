@@ -190,7 +190,7 @@ const WORKSHOP_FORM = 'christmas-cookie-box-2026';
 
 function workshopEmail(name, guests) {
   const amount = `$${guests * 35} CAD`;
-  const recipient = 'toronto@hausofballoon.ca';
+  const recipient = 'toronto@hausofballoons.ca';
   const group = `${guests} ${guests === 1 ? 'person' : 'people'} at $35 CAD per person`;
   const subject = `Christmas Cookie Box Workshop · Your ${amount} e-transfer`;
   const paragraphs = [
