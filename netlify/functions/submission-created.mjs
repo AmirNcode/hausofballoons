@@ -1,8 +1,7 @@
 // Netlify event-triggered function.
 //
 // Netlify automatically invokes a function named `submission-created` after a
-// form submission is verified and stored. This one emails launch-party RSVP
-// guests and homepage inquiry guests confirmations via the Resend REST API.
+// form submission is verified and stored. Event and inquiry emails use Resend.
 //
 // Deliberately dependency-free: it uses the global `fetch` available on the
 // Netlify Node runtime, so the site keeps its zero-dependency, static footprint.
@@ -10,9 +9,7 @@
 // Required env var:  RESEND_API_KEY
 // Optional env vars: EVENT_FROM_EMAIL (default below — must be a Resend-verified
 //                    sender), EVENT_REPLY_TO
-//
-// Only the `launch-party-rsvp` and site's `quote` forms trigger email; other
-// forms are ignored.
+
 
 const SITE_URL = 'https://hausofballoons.ca';
 
@@ -189,6 +186,31 @@ Instagram: https://instagram.com/hausofballoons.ca
 Haus of Balloons`;
 }
 
+const WORKSHOP_FORM = 'christmas-cookie-box-2026';
+
+function workshopEmail(name, guests) {
+  const amount = `$${guests * 35} CAD`;
+  const recipient = 'toronto@hausofballoon.ca';
+  const group = `${guests} ${guests === 1 ? 'person' : 'people'} at $35 CAD per person`;
+  const subject = `Christmas Cookie Box Workshop · Your ${amount} e-transfer`;
+  const paragraphs = [
+    `Hi ${name},`,
+    `Thank you for registering for the Christmas Cookie Box Workshop. We received your registration for ${group}.`,
+    `To confirm your registration, send one Interac e-Transfer of ${amount} to ${recipient}. Include your registration name (${name}) in the transfer message.`,
+    'Once we receive payment, our team will email you the exact address near Yonge & Finch in North York.',
+    'Drop in on Saturday, December 12, 2026, anytime from 4–8 PM Toronto time.',
+    'Narella Pastry × Haus of Balloons',
+  ];
+  return {
+    subject,
+    text: paragraphs.join('\n\n'),
+    html: `<div style="max-width:560px;margin:auto;padding:24px;color:#193f32;font:16px/1.55 Arial,sans-serif">
+      <h1 style="font: bold 26px Georgia,serif">Christmas Cookie Box Workshop</h1>
+      ${paragraphs.map(line => `<p>${escapeHtml(line)}</p>`).join('')}
+    </div>`,
+  };
+}
+
 export const handler = async (event) => {
   let submission;
   try {
@@ -200,7 +222,7 @@ export const handler = async (event) => {
   const payload = submission.payload || {};
 
   const formName = payload.form_name;
-  if (formName !== 'launch-party-rsvp' && formName !== 'quote') {
+  if (!['launch-party-rsvp', 'quote', WORKSHOP_FORM].includes(formName)) {
     return { statusCode: 200, body: 'Ignored — not a confirmation-email form' };
   }
 
@@ -219,20 +241,28 @@ export const handler = async (event) => {
   const from = process.env.EVENT_FROM_EMAIL || 'Haus of Balloons <hello@hausofballoons.ca>';
   const replyTo = process.env.EVENT_REPLY_TO;
 
-  const isQuote = formName === 'quote';
-  const body = {
-    from,
-    to,
-    subject: isQuote
-      ? 'We received your inquiry — Haus of Balloons'
-      : 'You’re on the list — Haus of Balloons Launch Party',
-    html: isQuote
-      ? buildQuoteEmailHtml({ name: data.name })
-      : buildEmailHtml({ name: data.name, totalAttending: data['total-attending'] }),
-    text: isQuote
-      ? buildQuoteEmailText({ name: data.name })
-      : buildEmailText({ name: data.name, totalAttending: data['total-attending'] }),
-  };
+  let message;
+  if (formName === WORKSHOP_FORM) {
+    const guests = Number(data['total-attending']);
+    if (!Number.isSafeInteger(guests * 35) || !Number.isInteger(guests) || guests < 1) {
+      return { statusCode: 400, body: 'Invalid workshop attendee count' };
+    }
+    message = workshopEmail(String(data.name || '').trim(), guests);
+  } else if (formName === 'quote') {
+    message = {
+      subject: 'We received your inquiry — Haus of Balloons',
+      html: buildQuoteEmailHtml(data),
+      text: buildQuoteEmailText(data),
+    };
+  } else {
+    const guest = { name: data.name, totalAttending: data['total-attending'] };
+    message = {
+      subject: 'You’re on the list — Haus of Balloons Launch Party',
+      html: buildEmailHtml(guest),
+      text: buildEmailText(guest),
+    };
+  }
+  const body = { from, to, ...message };
   if (replyTo) body.reply_to = replyTo;
 
   try {
@@ -242,6 +272,7 @@ export const handler = async (event) => {
         Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
         'User-Agent': 'haus-of-balloons/1.0',
+        ...(formName === WORKSHOP_FORM && payload.id ? { 'Idempotency-Key': `workshop/${payload.id}` } : {}),
       },
       body: JSON.stringify(body),
     });
@@ -249,12 +280,12 @@ export const handler = async (event) => {
     if (!res.ok) {
       const detail = await res.text();
       console.error(`Resend API error ${res.status}: ${detail}`);
-      return { statusCode: 200, body: 'Email send failed (logged)' };
+      return { statusCode: formName === WORKSHOP_FORM ? 502 : 200, body: 'Email send failed (logged)' };
     }
 
     return { statusCode: 200, body: 'Confirmation email sent' };
   } catch (err) {
     console.error('Failed to send RSVP confirmation email:', err);
-    return { statusCode: 200, body: 'Email send errored (logged)' };
+    return { statusCode: formName === WORKSHOP_FORM ? 502 : 200, body: 'Email send errored (logged)' };
   }
 };

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="154" viewBox="0 0 490 154">
+  <defs>
+    <linearGradient id="twine" x2=".45" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff9df"/><stop offset=".55" stop-color="#fff0cd"/><stop offset="1" stop-color="#c49a73"/>
+    </linearGradient>
+    <path id="bow" d="M12 74 C76 74 97 129 172 91 Q216 67 246 69 C199 52 163 2 112 16 C61 31 70 89 129 84 C175 83 200 65 246 69 C291 53 336 -5 379 13 C427 36 403 92 350 85 C311 83 285 63 246 69 C311 70 335 122 400 111 Q439 106 478 96 M246 69 C202 77 149 103 130 147"/>
+  </defs>
+  <use href="#bow" fill="none" stroke="#84342c" stroke-width="11" stroke-linecap="round"/>
+  <use href="#bow" fill="none" stroke="url(#twine)" stroke-width="10" stroke-linecap="round"/>
+  <use href="#bow" fill="none" stroke="#ae312d" stroke-width="9.5" stroke-dasharray="7 11" stroke-linecap="butt"/>
+  <g transform="rotate(-18 246 69)">
+    <rect x="236" y="58" width="20" height="22" rx="8" fill="#b83c33"/>
+    <path d="M241 59 Q248 69 247 79 M248 59 Q254 66 253 74" fill="none" stroke="#ffebcd" stroke-width="4"/>
+  </g>
+</svg>

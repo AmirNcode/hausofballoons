@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#193f32">
+  <title>Christmas Cookie Box Workshop · Narella Pastry × Haus of Balloons</title>
+  <meta name="description" content="Fold a gift box and decorate Christmas cookies with Narella Pastry and Haus of Balloons. December 12 in North York, $35 CAD per person.">
+  <meta property="og:image" content="https://hausofballoons.ca/events/christmas-cookie-box/cookie-box.webp">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&amp;family=Hanken+Grotesk:wght@400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/events/event.css">
+  <link rel="stylesheet" href="workshop.css">
+  <script src="registration.js" defer></script>
+</head>
+<body class="workshop">
+  <main>
+    <header class="invitation">
+      <div class="trimmings" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="hosts">
+        <img src="narella.webp" alt="Narella Pastry" width="72" height="72"> ×
+        <img src="/assets/logo_text.webp" alt="Haus of Balloons" width="72" height="72">
+      </div>
+      <img class="ribbon" src="ribbon.svg" width="490" height="154" alt="">
+      <div class="paper">
+        <div>
+          <p class="byline">Narella Pastry × Haus of Balloons</p>
+          <h1>Christmas<br><em>Cookie Box</em><br>Workshop</h1>
+          <p class="tag">Fold it. Frost it. Take it home!</p>
+        </div>
+        <figure><img src="cookie-box.webp" width="402" height="302" alt="A kraft gift box filled with iced Christmas cookies and tied with a candy-striped bow"></figure>
+      </div>
+      <p class="when">Saturday, December 12, 2026 <span>Drop in anytime from 4–8 PM · Toronto time</span></p>
+      <a class="btn btn--primary" href="#registration">Register for the workshop ↓</a>
+    </header>
+    <section class="ev-section" aria-labelledby="details">
+      <h2 class="ev-h2" id="details">An afternoon of cookies &amp; craft</h2>
+      <div class="ev-details">
+        <article class="ev-card"><div><h3 class="ev-card__label">At the table</h3><p>Fold your own cardstock gift box, decorate your Christmas cookies, and take the whole box home.</p></div></article>
+        <article class="ev-card"><div><h3 class="ev-card__label">What’s included</h3><p>$35 CAD per person includes cookies, icing, all workshop supplies, drinks, and snacks.</p></div></article>
+        <article class="ev-card"><div><h3 class="ev-card__label">North York</h3><p>Join us near Yonge &amp; Finch. We’ll email the exact address after we receive your payment.</p></div></article>
+      </div>
+    </section>
+    <section class="ev-section" id="registration" aria-labelledby="register-title">
+      <h2 class="ev-h2" id="register-title">Register for the workshop</h2>
+      <p class="ev-rsvp__intro">Coming together? One person can register and pay for the whole group.</p>
+      <form class="quote-form ev-form" name="christmas-cookie-box-2026" data-netlify="true" netlify-honeypot="bot-field" method="POST" action="/events/christmas-cookie-box/thank-you/">
+        <input type="hidden" name="form-name" value="christmas-cookie-box-2026">
+        <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+        <div class="quote-form__field"><label for="name">Registration name</label><input id="name" name="name" autocomplete="name" required></div>
+        <div class="quote-form__field"><label for="email">Email address</label><input id="email" type="email" name="email" autocomplete="email" required></div>
+        <div class="quote-form__field"><label for="guests">Number of people, including you</label><input id="guests" name="total-attending" type="number" value="1" min="1" step="1" inputmode="numeric" required></div>
+        <div class="quote-form__field quote-form__field--full payment">
+          <strong>Interac e-Transfer <output for="guests" id="total"></output></strong>
+          <p>After registering, send $35 CAD per person in one e-transfer to <b>toronto@hausofballoon.ca</b>. Include your registration name in the transfer message so we can match your payment.</p>
+        </div>
+        <div class="quote-form__actions quote-form__field--full"><button class="btn btn--primary" type="submit">Submit registration</button></div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
