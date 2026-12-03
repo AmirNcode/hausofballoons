@@ -198,7 +198,7 @@ function workshopEmail(name, guests) {
     `Thank you for registering for the Christmas Cookie Box Workshop. We received your registration for ${group}.`,
     `To confirm your registration, send one Interac e-Transfer of ${amount} to ${recipient}. Include your registration name (${name}) in the transfer message.`,
     'Once we receive payment, our team will email you the exact address near Yonge & Finch in North York.',
-    'Drop in on Saturday, December 12, 2026, anytime from 4–8 PM Toronto time.',
+    'Saturday, December 12, 2026 (Toronto time). Starts at 5pm, ends at 9pm. Drop in any time between.',
     'Narella Pastry × Haus of Balloons',
   ];
   return {
